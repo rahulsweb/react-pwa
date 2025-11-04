@@ -23,10 +23,7 @@ const [visible, setVisible] = useState(5);
     <div className="pt-20 flex flex-col items-center">
       <h1 className="text-3xl font-bold text-blue-600 mb-4">Posts</h1>
       {offline && <p className="text-red-500 mb-3">Offline mode — showing cached posts</p>}
-      <div className="w-full             
-sm:w-1/2          
-md:w-1/3          
-lg:w-1/4  space-y-3">
+      <div className="w-96 space-y-3">
         {posts.length ? (
           posts.slice(0, visible).map((p) => (
             <div key={p.id} className="bg-white shadow-md rounded-md p-4">

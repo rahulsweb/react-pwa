@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 export default function Users() {
   const [users, setUsers] = useState([]);
   const [offline, setOffline] = useState(!navigator.onLine);
-
+const [visible, setVisible] = useState(8);
   useEffect(() => {
     const fetchUsers = async () => {
       try {
@@ -35,9 +35,9 @@ export default function Users() {
     <div className="pt-20 flex flex-col items-center">
       <h1 className="text-3xl font-bold text-blue-600 mb-4">Users</h1>
       {offline && <p className="text-red-500 mb-3">Offline mode — showing cached users</p>}
-      <ul className="bg-white shadow-md rounded-lg w-80 divide-y">
+      <ul className="bg-white shadow-md rounded-lg w-[48rem] divide-y">
         {users.length ? (
-          users.map((user) => (
+          users.slice(0, visible).map((user) => (
             <li key={user.id} className="p-3 hover:bg-gray-100">
               <p className="font-medium">{user.name}</p>
               <p className="text-sm text-gray-600">{user.email}</p>

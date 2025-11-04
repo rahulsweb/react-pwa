@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 export default function Posts() {
   const [posts, setPosts] = useState([]);
   const [offline, setOffline] = useState(!navigator.onLine);
-
+const [visible, setVisible] = useState(5);
   useEffect(() => {
     const fetchPosts = async () => {
       try {
@@ -23,9 +23,9 @@ export default function Posts() {
     <div className="pt-20 flex flex-col items-center">
       <h1 className="text-3xl font-bold text-blue-600 mb-4">Posts</h1>
       {offline && <p className="text-red-500 mb-3">Offline mode — showing cached posts</p>}
-      <div className="w-96 space-y-3">
+      <div className="w-[48rem] space-y-3">
         {posts.length ? (
-          posts.map((p) => (
+          posts.slice(0, visible).map((p) => (
             <div key={p.id} className="bg-white shadow-md rounded-md p-4">
               <h2 className="font-semibold text-lg">{p.title}</h2>
               <p className="text-gray-600">{p.body}</p>

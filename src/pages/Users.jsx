@@ -35,7 +35,11 @@ const [visible, setVisible] = useState(8);
     <div className="pt-20 flex flex-col items-center">
       <h1 className="text-3xl font-bold text-blue-600 mb-4">Users</h1>
       {offline && <p className="text-red-500 mb-3">Offline mode — showing cached users</p>}
-      <ul className="bg-white shadow-md rounded-lg w-[48rem] divide-y">
+      <ul className="bg-white shadow-md rounded-lg w-full             
+sm:w-1/2          
+md:w-1/3          
+lg:w-1/4  divide-y">
+        
         {users.length ? (
           users.slice(0, visible).map((user) => (
             <li key={user.id} className="p-3 hover:bg-gray-100">

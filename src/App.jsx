@@ -8,21 +8,16 @@ import About from "./pages/About";
 import Offline from "./pages/Offline";
 import Toast from "./components/Toast";
 import useNetworkStatus from "./hooks/useNetworkStatus";
+import UserList from "./components/UserList";
 
 export default function App() {
   const { isOnline, toast } = useNetworkStatus();
 
   return (
     <Router>
-      <Navbar />
+      {/* <Navbar /> */}
       <div className="bg-gray-50 min-h-screen">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/users" element={<Users />} />
-          <Route path="/posts" element={<Posts />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/offline" element={<Offline />} />
-        </Routes>
+      <UserList />;
       </div>
 
       {/* Toast Notification */}

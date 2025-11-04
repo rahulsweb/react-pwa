@@ -13,12 +13,12 @@ const Navbar = () => {
         <Link to="/" className="text-xl font-bold text-blue-600">
           PWA Demo
         </Link>
-        <div className="space-x-2">
+        {/* <div className="space-x-2">
           <NavLink to="/" className={linkClass}>Home</NavLink>
           <NavLink to="/users" className={linkClass}>Users</NavLink>
           <NavLink to="/posts" className={linkClass}>Posts</NavLink>
           <NavLink to="/about" className={linkClass}>About</NavLink>
-        </div>
+        </div> */}
       </div>
     </nav>
   );

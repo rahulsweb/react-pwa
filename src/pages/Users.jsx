@@ -11,7 +11,7 @@ const [visible, setVisible] = useState(8);
         const data = await res.json();
         setUsers(data);
         localStorage.setItem("users", JSON.stringify(data));
-      } catch (error) {
+      } catch (e) {
         const cached = localStorage.getItem("users");
         if (cached) setUsers(JSON.parse(cached));
       }
